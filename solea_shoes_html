@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="blush">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solea Shoes – Step Into Your Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;600&family=Fraunces:wght@600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f1;--fg:#3a2a2e;--ac:#e0708a;--ac2:#fbd3dc;--ac3:#ffe7b8;--card:#fff;--hf:'Playfair Display',Georgia,serif;--bf:'Poppins',system-ui,sans-serif;--r:24px;--on:#fff}
+:root[data-theme=sage]{--bg:#eef5ec;--fg:#1f2f26;--ac:#4f8f6a;--ac2:#cfe6d6;--ac3:#f6e6b4;--card:#fff;--hf:'Fraunces',Georgia,serif;--r:10px;--on:#fff}
+:root[data-theme=noir]{--bg:#15121a;--fg:#f4ece4;--ac:#e2b36b;--ac2:#2c2735;--ac3:#5a2e48;--card:#211d29;--hf:'Space Grotesk',system-ui,sans-serif;--bf:'Space Grotesk',system-ui,sans-serif;--r:4px;--on:#15121a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--fg);font-family:var(--bf);line-height:1.6;overflow-x:hidden;transition:.3s}
+h1,h2,h3{font-family:var(--hf);line-height:1.1}
+.promo{background:var(--ac);color:var(--on);text-align:center;padding:8px;font-size:.82rem;font-weight:600}
+nav{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:var(--bg);border-bottom:2px dashed var(--ac2)}
+nav b{font:800 1.5rem var(--hf);color:var(--ac)}
+nav div{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none;font-size:.88rem;padding:6px 14px;border-radius:30px}
+nav a:hover,nav a.cta{background:var(--ac);color:var(--on)}
+section{padding:70px 5%;max-width:1150px;margin:auto;position:relative}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;min-height:78vh}
+.pill{display:inline-block;background:var(--ac3);padding:6px 16px;border-radius:30px;font-size:.78rem;font-weight:600;letter-spacing:.08em}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);margin:16px 0}
+.hero h1 span{color:var(--ac);font-style:italic}
+.hero p{max-width:460px;opacity:.85;margin-bottom:24px}
+.btn{display:inline-block;background:var(--ac);color:var(--on);border:0;padding:14px 30px;border-radius:40px;font:600 .95rem var(--bf);cursor:pointer;text-decoration:none;box-shadow:0 8px 0 #0002;transition:.2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.o{background:none;color:var(--fg);border:2px solid var(--ac);box-shadow:none;margin-left:10px}
+.stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.blob{position:absolute;inset:8%;background:var(--ac2);border-radius:42% 58% 55% 45%/50% 40% 60% 50%;animation:morph 8s infinite alternate}
+.main{font-size:9rem;position:relative;animation:fl 3s ease-in-out infinite}
+.fl{position:absolute;font-size:2.4rem;animation:fl 4s ease-in-out infinite}
+.sticker{position:absolute;background:var(--card);border:2px solid var(--ac);border-radius:16px;padding:8px 14px;font-size:.8rem;font-weight:600;box-shadow:4px 4px 0 var(--ac)}
+@keyframes fl{50%{transform:translateY(-16px) rotate(6deg)}}
+@keyframes morph{to{border-radius:58% 42% 40% 60%/45% 58% 42% 55%;transform:rotate(12deg)}}
+.marq{background:var(--fg);color:var(--bg);overflow:hidden;white-space:nowrap;padding:12px 0;font:700 1.1rem var(--hf)}
+.marq div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:8px}
+h2 em{color:var(--ac)}
+.sub{opacity:.7;margin-bottom:30px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cat{border-radius:var(--r);padding:30px 20px;text-align:center;cursor:pointer;transition:.25s;border:2px solid transparent}
+.cat:nth-child(1){background:var(--ac2)}.cat:nth-child(2){background:var(--ac3)}.cat:nth-child(3){background:var(--card);border-color:var(--ac)}
+.cat:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.cat i{font-style:normal;font-size:4rem;display:block}
+.cat h3{font-size:1.5rem;margin:6px 0}.cat p{font-size:.85rem;opacity:.75}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{border:2px solid var(--ac);background:none;color:var(--fg);padding:8px 20px;border-radius:30px;cursor:pointer;font:600 .88rem var(--bf)}
+.filters button.on{background:var(--ac);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.card{background:var(--card);border-radius:var(--r);padding:14px;border:2px solid var(--ac2);position:relative;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:6px 6px 0 var(--ac)}
+.badge{position:absolute;top:22px;left:22px;background:var(--ac);color:var(--on);font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:20px;z-index:2}
+.pic{height:170px;border-radius:calc(var(--r)*.7);display:grid;place-items:center;font-size:4.4rem;margin-bottom:12px}
+.card h3{font-size:1.15rem}.card p{font-size:.84rem;opacity:.7}
+.stars{color:var(--ac);font-size:.85rem}
+.pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.pr b{color:var(--ac);font-size:1.05rem}.pr s{opacity:.5;font-size:.78rem;margin-right:6px}
+.pr button{background:var(--ac);color:var(--on);border:0;border-radius:20px;padding:6px 16px;cursor:pointer;font-weight:600}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-top:0}
+.feat div{background:var(--card);border:2px dashed var(--ac);border-radius:var(--r);padding:20px;text-align:center}
+.feat span{font-size:2.2rem}.feat b{display:block}.feat small{opacity:.7}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.collage div{border-radius:var(--r);display:grid;place-items:center;font-size:3.6rem;aspect-ratio:1}
+.collage div:nth-child(1){background:var(--ac2)}.collage div:nth-child(2){background:var(--ac3);margin-top:24px}
+.collage div:nth-child(3){background:var(--ac3);margin-top:-24px}.collage div:nth-child(4){background:var(--ac2)}
+.stats{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}
+.stats b{display:block;font:800 2rem var(--hf);color:var(--ac)}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.rev .card:nth-child(2){transform:rotate(1.5deg)}.rev .card:nth-child(1){transform:rotate(-1.5deg)}
+.rev p{font-size:.92rem;margin:8px 0}
+.who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.88rem}
+.who i{width:36px;height:36px;border-radius:50%;background:var(--ac2);display:grid;place-items:center;font-style:normal}
+.order{background:var(--ac2);border-radius:calc(var(--r)*1.5);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-bottom:40px}
+form{display:grid;gap:12px;background:var(--card);padding:24px;border-radius:var(--r)}
+input,select,textarea{width:100%;padding:12px;border-radius:calc(var(--r)*.5);border:2px solid var(--ac2);background:var(--bg);color:var(--fg);font:400 .93rem var(--bf)}
+#ok{display:none;color:var(--ac);font-weight:600}
+footer{background:var(--fg);color:var(--bg);text-align:center;padding:36px 5%}
+footer b{font:800 1.6rem var(--hf);color:var(--ac3)}
+.sw{position:fixed;right:14px;bottom:14px;z-index:40;background:var(--card);border:2px solid var(--ac);border-radius:30px;padding:8px 12px;display:flex;gap:8px;align-items:center;font-size:.75rem;box-shadow:3px 3px 0 var(--ac)}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);cursor:pointer;outline:1px solid var(--ac)}
+@media(max-width:780px){.hero,.about,.order{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.main{font-size:6rem}nav{flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<div class="promo">🎀 PROMO AKHIR TAHUN: Diskon hingga 30% + Gratis Ongkir untuk pembelian 2 pasang! 🎀</div>
+<nav><b>Solea Shoes</b><div><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About Us</a><a href="#reviews">Reviews</a><a class="cta" href="#order">Order</a></div></nav>
+
+<section id="home" class="hero">
+<div><span class="pill">✨ NEW COLLECTION</span><h1>Step Into <span>Your Style</span></h1>
+<p>Heels, flat shoes, dan sneakers yang casual, modern, aesthetic, dan elegan. Dibuat untuk remaja, mahasiswa, dan perempuan dewasa yang suka tampil beda.</p>
+<a class="btn" href="#menu">Belanja Sekarang</a><a class="btn o" href="#about">Kenal Kami</a></div>
+<div class="stage"><div class="blob"></div><div class="main">👠</div>
+<span class="fl" style="top:6%;left:10%">✨</span><span class="fl" style="top:12%;right:6%;animation-delay:1s">🎀</span><span class="fl" style="bottom:10%;left:4%;animation-delay:2s">🌸</span><span class="fl" style="bottom:6%;right:12%;animation-delay:.5s">👟</span>
+<div class="sticker" style="bottom:18%;left:-2%">⭐ 4.9 dari 1.200+ review</div><div class="sticker" style="top:24%;right:-2%">🚚 Gratis Ongkir</div></div>
+</section>
+
+<div class="marq"><div id="mq"></div></div>
+
+<section id="cats"><h2>Pilih <em>Gayamu</em></h2><p class="sub">Tiga kategori, ribuan kemungkinan outfit.</p>
+<div class="cats">
+<div class="cat" onclick="go('heels')"><i>👠</i><h3>Heels</h3><p>Elegan untuk acara spesial dan kerja</p></div>
+<div class="cat" onclick="go('flat')"><i>🥿</i><h3>Flat Shoes</h3><p>Manis, ringan, nyaman seharian</p></div>
+<div class="cat" onclick="go('sneakers')"><i>👟</i><h3>Sneakers</h3><p>Santai dan aesthetic untuk kuliah</p></div>
+</div></section>
+
+<section id="menu"><h2>Menu <em>Koleksi</em></h2><p class="sub">Best seller kami, siap menemani langkahmu.</p>
+<div class="filters" id="f"><button class="on" data-c="all">Semua</button><button data-c="heels">👠 Heels</button><button data-c="flat">🥿 Flat Shoes</button><button data-c="sneakers">👟 Sneakers</button></div>
+<div class="grid" id="g"></div></section>
+
+<section class="feat">
+<div><span>🚚</span><b>Gratis Ongkir</b><small>Min. belanja 2 pasang</small></div>
+<div><span>🔄</span><b>Tukar Ukuran</b><small>7 hari mudah</small></div>
+<div><span>☁️</span><b>Super Nyaman</b><small>Sol empuk anti pegal</small></div>
+<div><span>💝</span><b>Kemasan Cantik</b><small>Siap jadi kado</small></div>
+</section>
+
+<section id="about" class="about">
+<div class="collage"><div>👠</div><div>🥿</div><div>👟</div><div>🌸</div></div>
+<div><h2>About <em>Us</em></h2><p>Solea Shoes lahir dari keyakinan bahwa setiap perempuan berhak tampil percaya diri tanpa mengorbankan kenyamanan. Dari remaja yang baru menemukan gayanya, mahasiswa yang aktif, sampai perempuan dewasa yang elegan, ada Solea untuk semuanya.</p>
+<div class="stats"><div><b>5.000+</b>Pelanggan</div><div><b>3</b>Kategori</div><div><b>4.9★</b>Rating</div></div></div>
+</section>
+
+<section id="reviews"><h2>Kata <em>Mereka</em></h2><p class="sub">Review jujur dari para Solea Girls.</p>
+<div class="rev">
+<div class="card"><div class="stars">★★★★★</div><p>Heels-nya cantik dan ternyata empuk, dipakai seharian wisuda tetap nyaman!</p><div class="who"><i>👩‍🎓</i>Aulia, Mahasiswa</div></div>
+<div class="card"><div class="stars">★★★★★</div><p>Sneakers-nya aesthetic banget, cocok dipadukan dengan outfit apa pun. Wajib beli lagi!</p><div class="who"><i>🎧</i>Nadya, Remaja</div></div>
+<div class="card"><div class="stars">★★★★★</div><p>Flat shoes elegan untuk ke kantor, ringan dan tidak bikin pegal. Packaging-nya juga lucu.</p><div class="who"><i>💼</i>Ratna, Karyawan</div></div>
+</div></section>
+
+<section id="order" class="order">
+<div><h2>Siap <em>Order?</em></h2><p>Isi form, pilih ukuranmu, dan kami akan segera menghubungi lewat WhatsApp. Cepat, mudah, dan aman!</p><div class="stage" style="max-width:220px;margin-top:10px"><div class="main" style="font-size:6rem">🎁</div></div></div>
+<form id="of"><input required placeholder="Nama lengkap" id="nm"><select id="pd"></select>
+<select><option>Ukuran 36</option><option>Ukuran 37</option><option>Ukuran 38</option><option>Ukuran 39</option><option>Ukuran 40</option></select>
+<input required placeholder="No. WhatsApp"><textarea rows="3" required placeholder="Alamat pengiriman"></textarea>
+<button class="btn" type="submit">Pesan Sekarang 💖</button><div id="ok"></div></form>
+</section>
+
+<footer><b>Solea Shoes</b><p>Step Into Your Style</p><p style="opacity:.6;font-size:.8rem;margin-top:8px">© Solea Shoes · Instagram · TikTok · WhatsApp</p></footer>
+
+<div class="sw">Tema<button style="background:#e0708a" data-t="blush"></button><button style="background:#4f8f6a" data-t="sage"></button><button style="background:#15121a" data-t="noir"></button></div>
+
+<script>
+var P=[["Stiletto Rose","heels","👠",329000,399000,"Heels elegan 7 cm","BEST SELLER"],["Block Heels Mocha","heels","👠",289000,349000,"Nyaman untuk seharian","-17%"],["Ballet Flat Blush","flat","🥿",219000,279000,"Flat manis dan ringan","NEW"],["Loafer Cream","flat","🥿",249000,299000,"Flat modern untuk kerja","-15%"],["Street White","sneakers","👟",299000,359000,"Sneakers clean aesthetic","HOT"],["Chunky Lilac","sneakers","👟",319000,389000,"Sneakers chunky trendi","NEW"],["Pump Classic Nude","heels","👠",309000,369000,"Heels 5 cm klasik, cocok untuk kerja","-16%"],["Mary Jane Velvet","flat","🥿",239000,289000,"Flat strap lucu bergaya retro","HOT"],["Platform Peach","sneakers","👟",329000,399000,"Sneakers platform bikin kaki jenjang","BEST SELLER"]];
+var bg=["var(--ac2)","var(--ac3)"];
+var g=document.getElementById('g'),pd=document.getElementById('pd');
+function rp(n){return 'Rp '+n.toLocaleString('id-ID')}
+function show(c){g.innerHTML=P.filter(function(p){return c=='all'||p[1]==c}).map(function(p,i){return '<div class="card"><span class="badge">'+p[6]+'</span><div class="pic" style="background:'+bg[i%2]+'">'+p[2]+'</div><div class="stars">★★★★★</div><h3>'+p[0]+'</h3><p>'+p[5]+'</p><div class="pr"><span><s>'+rp(p[4])+'</s><b>'+rp(p[3])+'</b></span><button onclick="pick(\''+p[0]+'\')">Beli</button></div></div>'}).join('')}
+function go(c){show(c);[].forEach.call(document.getElementById('f').children,function(b){b.classList.toggle('on',b.dataset.c==c)});document.getElementById('menu').scrollIntoView()}
+function pick(n){pd.value=n;document.getElementById('order').scrollIntoView()}
+pd.innerHTML=P.map(function(p){return '<option>'+p[0]+'</option>'}).join('');
+show('all');
+var t='✨ STEP INTO YOUR STYLE 👠 HEELS 🥿 FLAT SHOES 👟 SNEAKERS 🎀 SOLEA SHOES ';document.getElementById('mq').textContent=t.repeat(8);
+document.getElementById('f').onclick=function(e){if(e.target.dataset.c)go(e.target.dataset.c)};
+document.querySelector('.sw').onclick=function(e){if(e.target.dataset.t)document.documentElement.dataset.theme=e.target.dataset.t};
+document.getElementById('of').onsubmit=function(e){e.preventDefault();var o=document.getElementById('ok');o.style.display='block';o.textContent='Terima kasih, '+document.getElementById('nm').value+'! Pesananmu sudah kami terima 💖';this.reset()};
+</script>
+</body>
+</html>
