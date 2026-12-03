@@ -145,9 +145,15 @@ footer b{font:800 1.6rem var(--hf);color:var(--ac3)}
 <div class="sw">Tema<button style="background:#e0708a" data-t="blush"></button><button style="background:#4f8f6a" data-t="sage"></button><button style="background:#15121a" data-t="noir"></button></div>
 
 <script>
-var P=[["Stiletto Rose","heels","👠",329000,399000,"Heels elegan 7 cm","BEST SELLER"],["Block Heels Mocha","heels","👠",289000,349000,"Nyaman untuk seharian","-17%"],["Ballet Flat Blush","flat","🥿",219000,279000,"Flat manis dan ringan","NEW"],["Loafer Cream","flat","🥿",249000,299000,"Flat modern untuk kerja","-15%"],["Street White","sneakers","👟",299000,359000,"Sneakers clean aesthetic","HOT"],["Chunky Lilac","sneakers","👟",319000,389000,"Sneakers chunky trendi","NEW"],["Pump Classic Nude","heels","👠",309000,369000,"Heels 5 cm klasik, cocok untuk kerja","-16%"],["Mary Jane Velvet","flat","🥿",239000,289000,"Flat strap lucu bergaya retro","HOT"],["Platform Peach","sneakers","👟",329000,399000,"Sneakers platform bikin kaki jenjang","BEST SELLER"]];
+var P=[["Burgundy Pointed Slingback Heels","heels","burgundy pointed.jpg",259000,399000,"Heels elegan 7 cm","BEST SELLER"],["Brown Square Toe Slingback Heels","heels","brown square toe.jpg",279000,349000,"Nyaman untuk seharian","-17%"],["Ivory woven Bow Ballet Flats","flat","ivory woven.jpg",159000,279000,"Flat manis dan ringan","NEW"],["Burgundy Patent Bow Ballerina Flats","flat","burgundy patent.jpg",179000,299000,"Flat modern untuk kerja","-15%"],["Navy Pink Stripe Casual Sneakers","sneakers","navypink stripe.jpg",299000,359000,"Sneakers clean aesthetic","HOT"],["Burgundy White Retro Sneakers","sneakers","burgundywhiteretro.jpg",329000,389000,"Sneakers chunky trendi","NEW"],["White Minimalist Strap Heels","heels","white minimalist.jpg",249000,369000,"Heels 5 cm klasik, cocok untuk kerja","-16%"],["Black Pointed Mary Jane Flat Shoes","flat","black pointed mary.jpg",169000,289000,"Flat strap lucu bergaya retro","HOT"],["White Grey Sporty Sneakers","sneakers","whitegrey sporty.jpg",349000,399000,"Sneakers platform bikin kaki jenjang","BEST SELLER"]];
 var bg=["var(--ac2)","var(--ac3)"];
-var g=document.getElementById('g'),pd=document.getElementById('pd');
+document.getElementById('of').onsubmit=function(e){
+  e.preventDefault():
+  var no='6281315983145';
+  var v=function(i){return document.getElementById(i).value};
+  var teks='Halo Solea Shoes, aku mau order!\n\nNama: '+v('nm')+'\nProduk: 'v('pd')+'\n'+v('sz')+'\nNo. WA: '+v('wa')+'\nAlamat: '+v('al');
+  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(teks),'_blank');
+};
 function rp(n){return 'Rp '+n.toLocaleString('id-ID')}
 function show(c){g.innerHTML=P.filter(function(p){return c=='all'||p[1]==c}).map(function(p,i){return '<div class="card"><span class="badge">'+p[6]+'</span><div class="pic" style="background:'+bg[i%2]+'">'+p[2]+'</div><div class="stars">★★★★★</div><h3>'+p[0]+'</h3><p>'+p[5]+'</p><div class="pr"><span><s>'+rp(p[4])+'</s><b>'+rp(p[3])+'</b></span><button onclick="pick(\''+p[0]+'\')">Beli</button></div></div>'}).join('')}
 function go(c){show(c);[].forEach.call(document.getElementById('f').children,function(b){b.classList.toggle('on',b.dataset.c==c)});document.getElementById('menu').scrollIntoView()}
