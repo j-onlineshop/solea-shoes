@@ -54,7 +54,7 @@ h2 em{color:var(--ac)}
 .card{background:var(--card);border-radius:var(--r);padding:14px;border:2px solid var(--ac2);position:relative;transition:.25s}
 .card:hover{transform:translateY(-6px);box-shadow:6px 6px 0 var(--ac)}
 .badge{position:absolute;top:22px;left:22px;background:var(--ac);color:var(--on);font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:20px;z-index:2}
-.pic{height:170px;border-radius:calc(var(--r)*.7);display:grid;place-items:center;font-size:4.4rem;margin-bottom:12px}
+.pic{height:210px;border-radius:calc(var(--r)*.7);overflow:hidden;background:var(--ac2);display:grid;place-items:center;margin-bottom:12px}.pic img{width:100%;height:100%;object-fit:cover;display:block}.card h3{min-height:2.5em}
 .card h3{font-size:1.15rem}.card p{font-size:.84rem;opacity:.7}
 .stars{color:var(--ac);font-size:.85rem}
 .pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
@@ -77,7 +77,7 @@ h2 em{color:var(--ac)}
 .who i{width:36px;height:36px;border-radius:50%;background:var(--ac2);display:grid;place-items:center;font-style:normal}
 .order{background:var(--ac2);border-radius:calc(var(--r)*1.5);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-bottom:40px}
 form{display:grid;gap:12px;background:var(--card);padding:24px;border-radius:var(--r)}
-input,select,textarea{width:100%;padding:12px;border-radius:calc(var(--r)*.5);border:2px solid var(--ac2);background:var(--bg);color:var(--fg);font:400 .93rem var(--bf)}
+form label{font-size:.82rem;font-weight:600;margin-bottom:-8px}input,select,textarea{width:100%;padding:12px;border-radius:calc(var(--r)*.5);border:2px solid var(--ac2);background:var(--bg);color:var(--fg);font:400 .93rem var(--bf)}
 #ok{display:none;color:var(--ac);font-weight:600}
 footer{background:var(--fg);color:var(--bg);text-align:center;padding:36px 5%}
 footer b{font:800 1.6rem var(--hf);color:var(--ac3)}
@@ -134,10 +134,19 @@ footer b{font:800 1.6rem var(--hf);color:var(--ac3)}
 
 <section id="order" class="order">
 <div><h2>Siap <em>Order?</em></h2><p>Isi form, pilih ukuranmu, dan kami akan segera menghubungi lewat WhatsApp. Cepat, mudah, dan aman!</p><div class="stage" style="max-width:220px;margin-top:10px"><div class="main" style="font-size:6rem">🎁</div></div></div>
-<form id="of"><input required placeholder="Nama lengkap" id="nm"><select id="pd"></select>
-<select><option>Ukuran 36</option><option>Ukuran 37</option><option>Ukuran 38</option><option>Ukuran 39</option><option>Ukuran 40</option></select>
-<input required placeholder="No. WhatsApp"><textarea rows="3" required placeholder="Alamat pengiriman"></textarea>
-<button class="btn" type="submit">Pesan Sekarang 💖</button><div id="ok"></div></form>
+<form id="of">
+<input required id="nm" placeholder="Nama lengkap">
+<label for="pd">Pilih produk</label><select id="pd" required></select>
+<label for="sz">Pilih ukuran</label>
+<select id="sz" required><option value="">Pilih ukuran</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option></select>
+<label for="qty">Jumlah pasang</label><input id="qty" type="number" min="1" value="1" required>
+<label for="buyerwa">Nomor WhatsApp kamu</label><input id="buyerwa" type="tel" placeholder="Contoh: 081234567890" required>
+<label for="addr">Alamat pengiriman</label><textarea id="addr" rows="3" required placeholder="Nama jalan, nomor rumah, kecamatan, kota, kode pos"></textarea>
+<label for="note">Catatan tambahan (opsional)</label><textarea id="note" rows="2" placeholder="Warna, detail pesanan, atau catatan lainnya"></textarea>
+<div id="pricePreview" style="font-weight:600;color:var(--ac)">Pilih produk untuk melihat harga</div>
+<button class="btn" type="submit">Lanjut Pesan via WhatsApp 💖</button>
+<p style="font-size:.78rem;opacity:.7">Pesanan akan dikirim ke WhatsApp Solea Shoes untuk konfirmasi stok, ongkir, dan pembayaran.</p>
+<div id="ok" role="status"></div></form>
 </section>
 
 <footer><b>Solea Shoes</b><p>Step Into Your Style</p><p style="opacity:.6;font-size:.8rem;margin-top:8px">© Solea Shoes · Instagram · TikTok · WhatsApp</p></footer>
@@ -145,26 +154,119 @@ footer b{font:800 1.6rem var(--hf);color:var(--ac3)}
 <div class="sw">Tema<button style="background:#e0708a" data-t="blush"></button><button style="background:#4f8f6a" data-t="sage"></button><button style="background:#15121a" data-t="noir"></button></div>
 
 <script>
-var P=[["Burgundy Pointed Slingback Heels","heels","burgundy pointed.jpg",259000,399000,"Heels elegan 7 cm","BEST SELLER"],["Brown Square Toe Slingback Heels","heels","brown square toe.jpg",279000,349000,"Nyaman untuk seharian","-17%"],["Ivory woven Bow Ballet Flats","flat","ivory woven.jpg",159000,279000,"Flat manis dan ringan","NEW"],["Burgundy Patent Bow Ballerina Flats","flat","burgundy patent.jpg",179000,299000,"Flat modern untuk kerja","-15%"],["Navy Pink Stripe Casual Sneakers","sneakers","navypink stripe.jpg",299000,359000,"Sneakers clean aesthetic","HOT"],["Burgundy White Retro Sneakers","sneakers","burgundywhiteretro.jpg",329000,389000,"Sneakers chunky trendi","NEW"],["White Minimalist Strap Heels","heels","white minimalist.jpg",249000,369000,"Heels 5 cm klasik, cocok untuk kerja","-16%"],["Black Pointed Mary Jane Flat Shoes","flat","black pointed mary.jpg",169000,289000,"Flat strap lucu bergaya retro","HOT"],["White Grey Sporty Sneakers","sneakers","whitegrey sporty.jpg",349000,399000,"Sneakers platform bikin kaki jenjang","BEST SELLER"]];
-var bg=["var(--ac2)","var(--ac3)"];
-var g=document.getElementById('g'),pd=document.getElementById('pd');
-document.getElementById('of').onsubmit=function(e){
-  e.preventDefault();
-  var no='6281315983145';
-  var v=function(i){return document.getElementById(i).value};
-  var teks='Halo Solea Shoes, aku mau order!\n\nNama: '+v('nm')+'\nProduk: 'v('pd')+'\n'+v('sz')+'\nNo. WA: '+v('wa')+'\nAlamat: '+v('al');
-  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(teks),'_blank');
-};
-function rp(n){return 'Rp '+n.toLocaleString('id-ID')}
-function show(c){g.innerHTML=P.filter(function(p){return c=='all'||p[1]==c}).map(function(p,i){return '<div class="card"><span class="badge">'+p[6]+'</span><div class="pic" style="background:'+bg[i%2]+'">'+p[2]+'</div><div class="stars">★★★★★</div><h3>'+p[0]+'</h3><p>'+p[5]+'</p><div class="pr"><span><s>'+rp(p[4])+'</s><b>'+rp(p[3])+'</b></span><button onclick="pick(\''+p[0]+'\')">Beli</button></div></div>'}).join('')}
-function go(c){show(c);[].forEach.call(document.getElementById('f').children,function(b){b.classList.toggle('on',b.dataset.c==c)});document.getElementById('menu').scrollIntoView()}
-function pick(n){pd.value=n;document.getElementById('order').scrollIntoView()}
-pd.innerHTML=P.map(function(p){return '<option>'+p[0]+'</option>'}).join('');
-show('all');
-var t='✨ STEP INTO YOUR STYLE 👠 HEELS 🥿 FLAT SHOES 👟 SNEAKERS 🎀 SOLEA SHOES ';document.getElementById('mq').textContent=t.repeat(8);
-document.getElementById('f').onclick=function(e){if(e.target.dataset.c)go(e.target.dataset.c)};
-document.querySelector('.sw').onclick=function(e){if(e.target.dataset.t)document.documentElement.dataset.theme=e.target.dataset.t};
-document.getElementById('of').onsubmit=function(e){e.preventDefault();var o=document.getElementById('ok');o.style.display='block';o.textContent='Terima kasih, '+document.getElementById('nm').value+'! Pesananmu sudah kami terima 💖';this.reset()};
+/* Data produk mengikuti katalog Solea Shoes.
+   Nama file foto harus sama persis dengan file yang diunggah di repository GitHub. */
+var P = [
+  {name:"Ivory Woven Bow Ballet Flats", cat:"flat", image:"ivory woven.jpg", price:159000, desc:"Ballet flats warna ivory dengan detail woven dan pita yang manis.", badge:"NEW"},
+  {name:"Burgundy Patent Bow Ballerina Flats", cat:"flat", image:"burgundy patent.jpg", price:179000, desc:"Ballerina flats burgundy glossy dengan aksen pita.", badge:"FAVORIT"},
+  {name:"Black Pointed Mary Jane Flat Shoes", cat:"flat", image:"black pointed mary.jpg", price:169000, desc:"Mary Jane hitam dengan ujung pointed dan strap yang elegan.", badge:"BEST SELLER"},
+  {name:"Burgundy Pointed Slingback Heels", cat:"heels", image:"burgundy pointed.jpg", price:259000, desc:"Slingback heels burgundy dengan ujung pointed yang anggun.", badge:"BEST SELLER"},
+  {name:"Brown Square Toe Slingback Heels", cat:"heels", image:"brown square toe.jpg", price:279000, desc:"Slingback heels cokelat dengan square toe yang modern.", badge:"FAVORIT"},
+  {name:"White Minimalist Strap Heels", cat:"heels", image:"white minimalist.jpg", price:249000, desc:"Heels putih minimalis dengan detail strap yang simpel.", badge:"ELEGANT"},
+  {name:"Navy Pink Stripe Casual Sneakers", cat:"sneakers", image:"navypink stripe.jpg", price:299000, desc:"Sneakers navy dengan aksen garis pink untuk gaya kasual.", badge:"CASUAL"},
+  {name:"Burgundy White Retro Sneakers", cat:"sneakers", image:"burgundywhite retro.jpg", price:329000, desc:"Sneakers bergaya retro dengan kombinasi burgundy dan putih.", badge:"TRENDING"},
+  {name:"White Grey Sporty Sneakers", cat:"sneakers", image:"whitegrey sporty.jpg", price:349000, desc:"Sneakers sporty putih abu-abu untuk aktivitas sehari-hari.", badge:"SPORTY"}
+];
+
+var WHATSAPP_NUMBER = "6281315983145";
+var g = document.getElementById("g");
+var pd = document.getElementById("pd");
+var pricePreview = document.getElementById("pricePreview");
+
+function rp(n) {
+  return "Rp " + Number(n).toLocaleString("id-ID");
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(ch) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+  });
+}
+function show(category) {
+  var products = P.filter(function(p) {
+    return category === "all" || p.cat === category;
+  });
+  g.innerHTML = products.map(function(p) {
+    return '<article class="card">' +
+      '<span class="badge">' + escapeHTML(p.badge) + '</span>' +
+      '<div class="pic"><img src="' + encodeURI(p.image) + '" alt="' + escapeHTML(p.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.innerHTML=\'<span style=&quot;font-size:3rem&quot;>👠</span><small style=&quot;font-size:.8rem&quot;>Foto belum ditemukan</small>\'"></div>' +
+      '<div class="stars">★★★★★</div>' +
+      '<h3>' + escapeHTML(p.name) + '</h3>' +
+      '<p>' + escapeHTML(p.desc) + '</p>' +
+      '<div class="pr"><span><b>' + rp(p.price) + '</b></span>' +
+      '<button type="button" onclick="pick(&quot;' + escapeHTML(p.name) + '&quot;)">Pesan</button></div>' +
+      '</article>';
+  }).join("");
+}
+function go(category) {
+  show(category);
+  Array.prototype.forEach.call(document.getElementById("f").children, function(button) {
+    button.classList.toggle("on", button.dataset.c === category);
+  });
+  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+function pick(name) {
+  pd.value = name;
+  updatePrice();
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+function updatePrice() {
+  var product = P.find(function(p) { return p.name === pd.value; });
+  pricePreview.textContent = product ? "Harga: " + rp(product.price) + " / pasang" : "Pilih produk untuk melihat harga";
+}
+pd.innerHTML = '<option value="">Pilih produk</option>' + P.map(function(p) {
+  return '<option value="' + escapeHTML(p.name) + '">' + escapeHTML(p.name) + ' — ' + rp(p.price) + '</option>';
+}).join("");
+pd.addEventListener("change", updatePrice);
+
+show("all");
+var marqueeText = "✨ STEP INTO YOUR STYLE 👠 HEELS 🥿 FLAT SHOES 👟 SNEAKERS 🎀 SOLEA SHOES ";
+document.getElementById("mq").textContent = marqueeText.repeat(8);
+
+document.getElementById("f").addEventListener("click", function(event) {
+  if (event.target.dataset.c) go(event.target.dataset.c);
+});
+document.querySelector(".sw").addEventListener("click", function(event) {
+  if (event.target.dataset.t) document.documentElement.dataset.theme = event.target.dataset.t;
+});
+
+document.getElementById("of").addEventListener("submit", function(event) {
+  event.preventDefault();
+  var product = P.find(function(p) { return p.name === pd.value; });
+  if (!product) {
+    alert("Silakan pilih produk terlebih dahulu.");
+    pd.focus();
+    return;
+  }
+  var quantity = Math.max(1, parseInt(document.getElementById("qty").value, 10) || 1);
+  var buyerName = document.getElementById("nm").value.trim();
+  var buyerWA = document.getElementById("buyerwa").value.trim();
+  var size = document.getElementById("sz").value;
+  var address = document.getElementById("addr").value.trim();
+  var note = document.getElementById("note").value.trim();
+  var total = product.price * quantity;
+
+  var message = [
+    "Halo Solea Shoes! Saya ingin memesan produk:",
+    "",
+    "Nama: " + buyerName,
+    "Produk: " + product.name,
+    "Harga satuan: " + rp(product.price),
+    "Ukuran: " + size,
+    "Jumlah: " + quantity + " pasang",
+    "Total harga produk: " + rp(total),
+    "No. WhatsApp pembeli: " + buyerWA,
+    "Alamat pengiriman: " + address,
+    note ? "Catatan: " + note : "",
+    "",
+    "Mohon konfirmasi ketersediaan stok, ongkir, dan cara pembayaran. Terima kasih!"
+  ].filter(Boolean).join("\n");
+
+  var waURL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  window.open(waURL, "_blank", "noopener");
+  var ok = document.getElementById("ok");
+  ok.style.display = "block";
+  ok.textContent = "WhatsApp terbuka. Silakan tekan Kirim di WhatsApp untuk mengirim pesanan.";
+});
 </script>
 </body>
 </html>
